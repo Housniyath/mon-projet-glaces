@@ -1,0 +1,28 @@
+
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('commandes', function (Blueprint $table) {
+            $table->id();
+            $table->string('nom_client');
+            $table->string('telephone');
+            $table->string('email')->nullable();
+            $table->json('articles'); // [{produit_id, nom, prix, quantite}]
+            $table->decimal('total', 10, 0);
+            $table->enum('statut', ['en_attente', 'confirmee', 'livree', 'annulee'])
+                  ->default('en_attente');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('commandes');
+    }
+};
+
